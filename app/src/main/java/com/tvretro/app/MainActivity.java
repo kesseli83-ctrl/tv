@@ -15,6 +15,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private boolean erro = false;
+    private boolean gradeAberta = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -107,6 +108,20 @@ public class MainActivity extends Activity {
                     web.loadUrl(getString(R.string.start_url));
                 }
                 return true;
+            }
+            if (code == KeyEvent.KEYCODE_BACK) {
+                if (gradeAberta) {
+                    finish();                             // segundo Voltar fecha o app
+                } else {
+                    gradeAberta = true;                   // primeiro Voltar abre a grade
+                    web.evaluateJavascript(
+                            "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'"
+                                    + ",bubbles:true,cancelable:true}));", null);
+                }
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
+                gradeAberta = false;                      // escolheu canal, grade fechou
             }
             web.evaluateJavascript(
                     "document.dispatchEvent(new KeyboardEvent('keydown',{key:'" + key
